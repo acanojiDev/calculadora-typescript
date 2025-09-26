@@ -6,7 +6,7 @@ let storage: string = ''; //memoria
 function appendToDisplay(value: string): void {
     let update = false;
     if (['+', '-', '*', '/','√'].includes(value)) {
-        if (currentInput !== '0' && currentInput !== '') {
+        if (currentInput !== '0' && currentInput !== '' || operator == "√") {
             if (previousInput !== '' && operator !== '') {
                 calculate();
             }
@@ -16,6 +16,7 @@ function appendToDisplay(value: string): void {
         }
     } else {
         update = true;
+        
         if (currentInput === '0' && value !== '.') {
             currentInput = value;
         } else {
